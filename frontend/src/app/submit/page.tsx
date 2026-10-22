@@ -168,8 +168,8 @@ export default function SubmitJobPage() {
       let response: Response;
 
       if (realFile) {
-        // Step 1: Request presigned S3 upload URL
-        setUploadProgress(25);
+        // Step 1: Request upload strategy from backend
+        setUploadProgress(20);
         const presignedRes = await fetch("/api/uploads/presigned-url", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -180,38 +180,56 @@ export default function SubmitJobPage() {
         });
 
         const presignedData = await presignedRes.json();
-        if (!presignedRes.ok || !presignedData.uploadUrl) {
-          throw new Error(presignedData.error || "Failed to obtain S3 upload credentials");
+        if (!presignedRes.ok) {
+          throw new Error(presignedData.error || "Failed to obtain upload strategy");
         }
 
-        // Step 2: Upload file directly to S3
-        setUploadProgress(50);
-        const s3UploadRes = await fetch(presignedData.uploadUrl, {
-          method: "PUT",
-          headers: {
-            "Content-Type": realFile.type || "audio/wav",
-          },
-          body: realFile,
-        });
+        if (presignedData.storageDriver === "local") {
+          // Local storage mode: upload file directly to local Next.js disk (0 AWS cost)
+          setUploadProgress(50);
+          const formData = new FormData();
+          formData.append("file", realFile);
+          formData.append("model", model);
+          formData.append("stages", JSON.stringify(selectedStages));
 
-        if (!s3UploadRes.ok) {
-          throw new Error(`Direct S3 upload failed (HTTP ${s3UploadRes.status})`);
+          response = await fetch("/api/jobs", {
+            method: "POST",
+            body: formData,
+          });
+        } else {
+          // S3 storage mode: direct upload to S3 via presigned URL
+          if (!presignedData.uploadUrl) {
+            throw new Error("Missing S3 presigned upload URL from backend");
+          }
+
+          setUploadProgress(45);
+          const s3UploadRes = await fetch(presignedData.uploadUrl, {
+            method: "PUT",
+            headers: {
+              "Content-Type": realFile.type || "audio/wav",
+            },
+            body: realFile,
+          });
+
+          if (!s3UploadRes.ok) {
+            throw new Error(`Direct S3 upload failed (HTTP ${s3UploadRes.status})`);
+          }
+
+          setUploadProgress(80);
+
+          // Register job with backend passing the S3 key
+          response = await fetch("/api/jobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fileName: realFile.name,
+              fileSize: realFile.size,
+              s3Key: presignedData.s3Key,
+              model,
+              stages: selectedStages,
+            }),
+          });
         }
-
-        setUploadProgress(80);
-
-        // Step 3: Register job with backend passing the S3 key
-        response = await fetch("/api/jobs", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fileName: realFile.name,
-            fileSize: realFile.size,
-            s3Key: presignedData.s3Key,
-            model,
-            stages: selectedStages,
-          }),
-        });
       } else {
         // Sample file fallback (e.g. harvard.wav)
         setUploadProgress(60);

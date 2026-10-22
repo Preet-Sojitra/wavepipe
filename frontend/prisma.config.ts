@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 export default {
   schema: "prisma/schema.prisma",
   migrations: {
@@ -5,6 +8,6 @@ export default {
     seed: "tsx ./prisma/seed.ts",
   },
   datasource: {
-    url: process.env.DATABASE_URL || "postgresql://dummy:dummy@localhost:5432/dummy",
+    url: process.env.DATABASE_URL || "postgresql://admin:admin@localhost:5432/mydb?schema=public",
   },
 };

@@ -13,7 +13,7 @@ services:
     container_name: wavepipe-frontend
     restart: unless-stopped
     ports:
-      - "3001:3000"
+      - "3000:3000"
     environment:
       NODE_ENV: production
       # Points to your existing host postgres container
@@ -22,10 +22,7 @@ services:
       REDIS_URL: redis://host.docker.internal:6379
       QUEUE_NAME: wavepipe:jobs:transcribe
       JWT_SECRET: ${JWT_SECRET:-wavepipe_production_secret_key_change_in_prod}
-      AWS_REGION: ${AWS_REGION:-us-east-2}
-      AWS_S3_BUCKET: ${AWS_S3_BUCKET:-wavepipe-audio-prod}
-      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
-      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      STORAGE_DRIVER: local
     volumes:
       - shared_uploads:/app/public/uploads
     extra_hosts:
@@ -35,7 +32,6 @@ services:
     build:
       context: .
       dockerfile: worker/Dockerfile
-    container_name: wavepipe-worker
     restart: unless-stopped
     environment:
       # Points to your existing host postgres container
@@ -45,12 +41,15 @@ services:
       QUEUE_NAME: wavepipe:jobs:transcribe
       WHISPER_EXECUTABLE: /usr/local/bin/whisper-cli
       WHISPER_MODEL_PATH: /app/models/ggml-base.en.bin
-      AWS_REGION: ${AWS_REGION:-us-east-2}
-      AWS_S3_BUCKET: ${AWS_S3_BUCKET:-wavepipe-audio-prod}
-      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
-      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      STORAGE_DRIVER: local
     volumes:
       - shared_uploads:/app/public/uploads
+      - ./frontend/public/samples-audio:/app/public/samples-audio:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 1536M
     extra_hosts:
       - "host.docker.internal:host-gateway"
 

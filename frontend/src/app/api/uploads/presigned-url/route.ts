@@ -17,6 +17,15 @@ export async function POST(req: NextRequest) {
     const fileName = body.fileName || "recording.wav";
     const fileType = body.fileType || "audio/wav";
 
+    // If STORAGE_DRIVER is explicitly 'local', skip S3 completely
+    const storageDriver = process.env.STORAGE_DRIVER || "s3";
+    if (storageDriver === "local") {
+      return NextResponse.json({
+        success: true,
+        storageDriver: "local",
+      });
+    }
+
     // Clean filename and create organized S3 key: uploads/<userId>/<timestamp>_<hash>_<name>
     const uniquePrefix = crypto.randomBytes(6).toString("hex");
     const cleanFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
