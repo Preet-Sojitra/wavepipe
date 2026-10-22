@@ -4,8 +4,10 @@ import json
 import signal
 import sys
 import logging
+import tempfile
 from typing import Optional, List
 import redis
+import boto3
 from dotenv import load_dotenv
 
 import whisper
@@ -27,6 +29,26 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379")
 QUEUE_NAME = os.getenv("QUEUE_NAME", "wavepipe:jobs:transcribe")
 
 running = True
+
+_s3_client = None
+
+def get_s3_client():
+    """Get or create singleton boto3 S3 client."""
+    global _s3_client
+    if _s3_client is None:
+        region = os.getenv("AWS_REGION", "us-east-2")
+        access_key = os.getenv("AWS_ACCESS_KEY_ID")
+        secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
+        if access_key and secret_key:
+            _s3_client = boto3.client(
+                "s3",
+                region_name=region,
+                aws_access_key_id=access_key,
+                aws_secret_access_key=secret_key,
+            )
+        else:
+            _s3_client = boto3.client("s3", region_name=region)
+    return _s3_client
 
 def signal_handler(sig, frame):
     global running
@@ -53,32 +75,56 @@ def process_job(payload: dict):
     """Process a multi-stage audio processing pipeline job."""
     job_id = payload.get("job_id")
     audio_path = payload.get("audio_path")
+    s3_key = payload.get("s3_key")
     model = payload.get("model", "whisper-base.en")
     raw_stages = payload.get("stages", ["transcribe", "summary", "keywords"])
     stages = [s.lower().strip() for s in raw_stages] if isinstance(raw_stages, list) else ["transcribe"]
 
-    if not job_id or not audio_path:
-        logger.error(f"Invalid payload received: {payload}")
+    if not job_id or (not audio_path and not s3_key):
+        logger.error(f"Invalid payload received (missing job_id or audio source): {payload}")
         return
 
     logger.info(f"==================================================")
     logger.info(f"==> Processing Job ID: {job_id}")
-    logger.info(f"    Audio Path: {audio_path}")
+    if s3_key:
+        logger.info(f"    S3 Key: {s3_key}")
+    else:
+        logger.info(f"    Local Audio Path: {audio_path}")
     logger.info(f"    Model: {model}")
     logger.info(f"    Pipeline Stages: {stages}")
     logger.info(f"==================================================")
 
-    if not os.path.exists(audio_path):
-        err_msg = f"Audio file not found on disk: {audio_path}"
-        logger.error(err_msg)
-        db.update_job_failed(job_id, err_msg)
-        return
-
-    start_time = time.time()
-    summary_result: Optional[str] = None
-    keywords_result: Optional[List[str]] = None
+    is_temp_file = False
+    temp_path: Optional[str] = None
 
     try:
+        # If audio is stored in S3, download to ephemeral /tmp directory
+        if s3_key:
+            bucket = os.getenv("AWS_S3_BUCKET", "wavepipe-audio-prod")
+            file_ext = os.path.splitext(s3_key)[1] or ".wav"
+            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=file_ext, prefix=f"s3_{job_id}_")
+            temp_path = temp_file.name
+            temp_file.close()
+
+            logger.info(f"[{job_id}] Downloading S3 object s3://{bucket}/{s3_key} -> {temp_path}...")
+            t_s3_start = time.time()
+            get_s3_client().download_file(bucket, s3_key, temp_path)
+            s3_ms = int((time.time() - t_s3_start) * 1000)
+            logger.info(f"✓ [{job_id}] S3 download completed in {s3_ms}ms")
+
+            audio_path = temp_path
+            is_temp_file = True
+
+        if not audio_path or not os.path.exists(audio_path):
+            err_msg = f"Audio file not found on disk: {audio_path}"
+            logger.error(err_msg)
+            db.update_job_failed(job_id, err_msg)
+            return
+
+        start_time = time.time()
+        summary_result: Optional[str] = None
+        keywords_result: Optional[List[str]] = None
+
         # ----------------------------------------------------
         # STAGE 1: Whisper Audio Transcription (ASR)
         # ----------------------------------------------------
@@ -160,6 +206,13 @@ def process_job(payload: dict):
     except Exception as e:
         logger.error(f"✗ Failed to process pipeline for job {job_id}: {e}", exc_info=True)
         db.update_job_failed(job_id, str(e))
+    finally:
+        if is_temp_file and temp_path and os.path.exists(temp_path):
+            try:
+                os.remove(temp_path)
+                logger.info(f"Cleaned up ephemeral temp audio file: {temp_path}")
+            except Exception as clean_err:
+                logger.warning(f"Failed to clean up temp file {temp_path}: {clean_err}")
 
 def main():
     logger.info("==================================================")

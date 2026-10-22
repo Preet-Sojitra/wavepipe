@@ -6,6 +6,7 @@ import { existsSync } from "fs";
 import path from "path";
 import crypto from "crypto";
 import { redis, QUEUE_NAME } from "@/lib/redis";
+import { createPresignedDownloadUrl } from "@/lib/s3";
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,6 +24,7 @@ export async function POST(req: NextRequest) {
     let fileSize: number | null = null;
     let audioUrl: string | null = null;
     let diskFilePath: string | null = null;
+    let s3Key: string | null = null;
     let model = "whisper-base.en";
     let stages: string[] = ["transcribe", "summary", "keywords"];
 
@@ -46,7 +48,7 @@ export async function POST(req: NextRequest) {
         fileName = file.name || customFileName || "recording.wav";
         fileSize = file.size;
 
-        // Ensure uploads directory exists in public folder
+        // Ensure uploads directory exists in public folder (local disk fallback)
         const uploadDir = path.join(process.cwd(), "public", "uploads");
         await mkdir(uploadDir, { recursive: true });
 
@@ -83,13 +85,18 @@ export async function POST(req: NextRequest) {
       if (body.fileName) fileName = body.fileName;
       if (body.fileSize) fileSize = body.fileSize;
       if (body.audioUrl) audioUrl = body.audioUrl;
+      if (body.s3Key) {
+        s3Key = body.s3Key;
+        audioUrl = s3Key;
+      }
       if (body.model) model = body.model;
       if (body.stages && Array.isArray(body.stages)) stages = body.stages;
 
-      if (fileName) {
+      if (!s3Key && fileName) {
         const samplePath = path.join(process.cwd(), "public", "samples-audio", fileName);
         if (existsSync(samplePath)) {
           diskFilePath = samplePath;
+          audioUrl = `/samples-audio/${fileName}`;
         }
       }
     }
@@ -119,7 +126,7 @@ export async function POST(req: NextRequest) {
     });
 
     // 2. Enqueue job to Redis for background worker processing
-    if (diskFilePath && existsSync(diskFilePath)) {
+    if (s3Key || (diskFilePath && existsSync(diskFilePath))) {
       try {
         if (!redis.isOpen) {
           await redis.connect();
@@ -127,14 +134,15 @@ export async function POST(req: NextRequest) {
 
         const queuePayload = {
           job_id: job.id,
-          audio_path: diskFilePath,
+          audio_path: diskFilePath || null,
+          s3_key: s3Key || null,
           model: model,
           stages: stages,
           enqueued_at: new Date().toISOString(),
         };
 
         await redis.lPush(QUEUE_NAME, JSON.stringify(queuePayload));
-        console.log(`[Queue] Successfully pushed job ${job.id} to ${QUEUE_NAME}`);
+        console.log(`[Queue] Successfully pushed job ${job.id} to ${QUEUE_NAME} (s3: ${!!s3Key})`);
       } catch (queueError: any) {
         console.error(`[Queue] Failed to enqueue job ${job.id} to Redis:`, queueError);
       }
@@ -159,6 +167,14 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized. Please sign in to view your jobs." },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const limit = parseInt(searchParams.get("limit") || "50", 10);
     const status = searchParams.get("status");
@@ -168,7 +184,12 @@ export async function GET(req: NextRequest) {
       whereClause.status = status;
     }
 
-    const jobs = await prisma.job.findMany({
+    // Role-based privacy scoping: regular users only see their own jobs
+    if (user.role !== "ADMIN") {
+      whereClause.userId = user.id;
+    }
+
+    const rawJobs = await prisma.job.findMany({
       where: whereClause,
       orderBy: { createdAt: "desc" },
       take: Math.min(limit, 100),
@@ -182,6 +203,21 @@ export async function GET(req: NextRequest) {
         },
       },
     });
+
+    // Sign audio URLs if stored in S3 so playback works in the browser
+    const jobs = await Promise.all(
+      rawJobs.map(async (job) => {
+        if (job.audioUrl && job.audioUrl.startsWith("uploads/")) {
+          try {
+            const presignedUrl = await createPresignedDownloadUrl(job.audioUrl, 3600);
+            return { ...job, audioUrl: presignedUrl };
+          } catch (e) {
+            console.error(`Failed to generate presigned download URL for ${job.audioUrl}:`, e);
+          }
+        }
+        return job;
+      })
+    );
 
     return NextResponse.json({
       success: true,

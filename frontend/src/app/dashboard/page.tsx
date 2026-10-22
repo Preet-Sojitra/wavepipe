@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { StatusBadge, JobStatusType } from "@/components/StatusBadge";
 import { JobDetailDrawer, MockJob } from "@/components/JobDetailDrawer";
+import { useAuth } from "@/context/AuthContext";
 import {
   LayoutDashboard,
   UploadCloud,
@@ -68,6 +69,7 @@ const INITIAL_MOCK_JOBS: MockJob[] = [
 ];
 
 export default function DashboardPage() {
+  const { user, loading: authLoading } = useAuth();
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState<MockJob | null>(null);
@@ -327,7 +329,21 @@ export default function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80 text-xs">
-                  {filteredJobs.length === 0 ? (
+                  {!authLoading && !user ? (
+                    <tr>
+                      <td colSpan={7} className="py-12 text-center text-slate-400 font-mono">
+                        <AlertCircle className="w-8 h-8 text-indigo-400 mx-auto mb-2 opacity-80" />
+                        <p className="font-semibold text-slate-200">Sign in to view your jobs</p>
+                        <p className="text-xs text-slate-500 mt-1 mb-4">You must be signed in to access your personal transcription pipeline.</p>
+                        <Link
+                          href="/login"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-sans font-medium transition-all shadow-md shadow-indigo-600/20"
+                        >
+                          Sign In to Account
+                        </Link>
+                      </td>
+                    </tr>
+                  ) : filteredJobs.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-12 text-center text-slate-500 font-mono">
                         <FileAudio className="w-8 h-8 text-slate-600 mx-auto mb-2 opacity-50" />

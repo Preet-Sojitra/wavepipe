@@ -165,25 +165,70 @@ export default function SubmitJobPage() {
         .filter(([_, active]) => active)
         .map(([key]) => key);
 
-      const formData = new FormData();
+      let response: Response;
+
       if (realFile) {
-        formData.append("file", realFile);
+        // Step 1: Request presigned S3 upload URL
+        setUploadProgress(25);
+        const presignedRes = await fetch("/api/uploads/presigned-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fileName: realFile.name,
+            fileType: realFile.type || "audio/wav",
+          }),
+        });
+
+        const presignedData = await presignedRes.json();
+        if (!presignedRes.ok || !presignedData.uploadUrl) {
+          throw new Error(presignedData.error || "Failed to obtain S3 upload credentials");
+        }
+
+        // Step 2: Upload file directly to S3
+        setUploadProgress(50);
+        const s3UploadRes = await fetch(presignedData.uploadUrl, {
+          method: "PUT",
+          headers: {
+            "Content-Type": realFile.type || "audio/wav",
+          },
+          body: realFile,
+        });
+
+        if (!s3UploadRes.ok) {
+          throw new Error(`Direct S3 upload failed (HTTP ${s3UploadRes.status})`);
+        }
+
+        setUploadProgress(80);
+
+        // Step 3: Register job with backend passing the S3 key
+        response = await fetch("/api/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fileName: realFile.name,
+            fileSize: realFile.size,
+            s3Key: presignedData.s3Key,
+            model,
+            stages: selectedStages,
+          }),
+        });
       } else {
-        formData.append("fileName", selectedFile.name);
+        // Sample file fallback (e.g. harvard.wav)
+        setUploadProgress(60);
         const approxBytes = Math.round(parseFloat(selectedFile.size) * 1024 * 1024);
-        formData.append("fileSize", approxBytes.toString());
+        response = await fetch("/api/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fileName: selectedFile.name,
+            fileSize: approxBytes,
+            model,
+            stages: selectedStages,
+          }),
+        });
       }
-      formData.append("model", model);
-      formData.append("stages", JSON.stringify(selectedStages));
 
-      setUploadProgress(40);
-
-      const response = await fetch("/api/jobs", {
-        method: "POST",
-        body: formData,
-      });
-
-      setUploadProgress(85);
+      setUploadProgress(90);
 
       const data = await response.json();
 
