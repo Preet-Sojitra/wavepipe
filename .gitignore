@@ -100,3 +100,4 @@ Makefile.old
 .vimspector.json
 
 Plan.md
+.env
