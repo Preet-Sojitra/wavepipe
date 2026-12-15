@@ -14,8 +14,10 @@ COPY prisma ./prisma/
 RUN pnpm install --frozen-lockfile
 
 # Set dummy DATABASE_URL for build-time prisma generation & Next.js static evaluation
+ARG NEXT_PUBLIC_SITE_URL=https://wavepipe.run
 ENV NEXT_TELEMETRY_DISABLED=1 \
     NODE_ENV=production \
+    NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
 
 # Generate Prisma client
