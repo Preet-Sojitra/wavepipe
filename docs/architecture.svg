@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" width="1280" height="830" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b95a7"/></marker>
+<marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7cb342"/></marker>
+<marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0 L0 0 0 24" fill="none" stroke="#161c28" stroke-width="1"/></pattern>
+</defs>
+<rect width="1280" height="830" rx="18" fill="#0b0f17"/>
+<rect width="1280" height="830" rx="18" fill="url(#grid)"/>
+<text x="40" y="46" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f3f4f6">WavePipe <tspan fill="#6b7280" font-weight="400">/</tspan> System Architecture</text>
+<text x="40" y="70" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6b7280">async audio → transcript → summary → keywords pipeline · v1 · wavepipe.run</text>
+<rect x="300" y="125" width="950" height="675" rx="14" fill="none" stroke="#f59e0b" stroke-dasharray="6 5" stroke-opacity="0.7"/>
+<rect x="316" y="114" width="128.0" height="22" rx="11" fill="#0b0f17" stroke="#f59e0b" stroke-opacity="0.7"/>
+<text x="326" y="129" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f59e0b">AWS · us-east-2</text>
+<rect x="320" y="170" width="700" height="615" rx="14" fill="none" stroke="#38bdf8" stroke-dasharray="6 5" stroke-opacity="0.7"/>
+<rect x="336" y="159" width="164.0" height="22" rx="11" fill="#0b0f17" stroke="#38bdf8" stroke-opacity="0.7"/>
+<text x="346" y="174" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#38bdf8">EC2 · docker compose</text>
+<path d="M115,395 V100 H1150 V205" fill="none" stroke="#7cb342" stroke-width="1.8" marker-end="url(#arg)"/>
+<circle cx="115" cy="250" r="10" fill="#0b0f17" stroke="#7cb342" stroke-width="1.5"/>
+<text x="115" y="254" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7cb342">2</text>
+<rect x="560" y="93" width="359.79999999999995" height="17" rx="4" fill="#0b0f17"/>
+<text x="565" y="105" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7cb342">PUT audio via presigned URL (direct-to-S3, 5 min TTL)</text>
+<path d="M240,450 H358" fill="none" stroke="#8b95a7" stroke-width="1.8" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<circle cx="298" cy="450" r="10" fill="#0b0f17" stroke="#f3f4f6" stroke-width="1.5"/>
+<text x="298" y="454" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#f3f4f6">1</text>
+<rect x="277.5" y="420" width="43.0" height="17" rx="4" fill="#0b0f17"/>
+<text x="282.5" y="432" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">HTTPS</text>
+<path d="M510,450 H578" fill="none" stroke="#8b95a7" stroke-width="1.8" marker-end="url(#ar)"/>
+<path d="M790,380 H812 V265 H840" fill="none" stroke="#8b95a7" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="800" y="318" width="49.599999999999994" height="17" rx="4" fill="#0b0f17"/>
+<text x="805" y="330" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4f8cc9">Prisma</text>
+<circle cx="812" cy="300" r="10" fill="#0b0f17" stroke="#4f8cc9" stroke-width="1.5"/>
+<text x="812" y="304" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4f8cc9">3</text>
+<path d="M790,480 H840" fill="none" stroke="#8b95a7" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="815" cy="480" r="10" fill="#0b0f17" stroke="#e2533f" stroke-width="1.5"/>
+<text x="815" y="484" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#e2533f">4</text>
+<rect x="793" y="491" width="43.0" height="17" rx="4" fill="#0b0f17"/>
+<text x="798" y="503" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e2533f">LPUSH</text>
+<path d="M920,530 V612" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arv)"/>
+<circle cx="920" cy="572" r="10" fill="#0b0f17" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="920" y="576" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#a78bfa">5</text>
+<rect x="932" y="565" width="43.0" height="17" rx="4" fill="#0b0f17"/>
+<text x="937" y="577" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a78bfa">BRPOP</text>
+<path d="M1000,650 H1008 V240 H1000" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arv)"/>
+<circle cx="1008" cy="420" r="10" fill="#0b0f17" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="1008" y="424" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#a78bfa">7</text>
+<path d="M1150,345 V735 H1002" fill="none" stroke="#7cb342" stroke-width="1.8" marker-end="url(#arg)"/>
+<circle cx="1150" cy="540" r="10" fill="#0b0f17" stroke="#7cb342" stroke-width="1.5"/>
+<text x="1150" y="544" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7cb342">6</text>
+<rect x="1050" y="716" width="109.0" height="17" rx="4" fill="#0b0f17"/>
+<text x="1055" y="728" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7cb342">download → /tmp</text>
+<path d="M520,240 H650 V340" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aro)"/>
+<rect x="530" y="220" width="168.39999999999998" height="17" rx="4" fill="#0b0f17"/>
+<text x="535" y="232" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#f59e0b">scrape /api/metrics · 5s</text>
+<path d="M440,272 V298" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#aro)"/>
+<rect x="40" y="395" width="200" height="125" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="40" y="395" width="4" height="125" rx="2" fill="#e5e7eb"/>
+<text x="56" y="421" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Browser</text>
+<text x="56" y="440" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e5e7eb">Next.js UI</text>
+<text x="56" y="460" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">upload · record mic</text>
+<text x="56" y="477" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">dashboard (poll 2.5s)</text>
+<text x="56" y="494" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">status page</text>
+<rect x="360" y="200" width="160" height="72" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="360" y="200" width="4" height="72" rx="2" fill="#f59e0b"/>
+<text x="376" y="226" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Prometheus</text>
+<text x="376" y="245" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">tsdb · localhost</text>
+<rect x="360" y="300" width="160" height="72" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="360" y="300" width="4" height="72" rx="2" fill="#f59e0b"/>
+<text x="376" y="326" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Grafana</text>
+<text x="376" y="345" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">pipeline dashboard</text>
+<rect x="360" y="405" width="150" height="95" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="360" y="405" width="4" height="95" rx="2" fill="#22c55e"/>
+<text x="376" y="431" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Nginx</text>
+<text x="376" y="450" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#22c55e">reverse proxy</text>
+<text x="376" y="470" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">TLS → :3000</text>
+<rect x="580" y="340" width="210" height="220" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="580" y="340" width="4" height="220" rx="2" fill="#e5e7eb"/>
+<text x="596" y="366" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Next.js 16 App</text>
+<text x="596" y="385" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e5e7eb">App Router + API</text>
+<text x="596" y="405" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/auth/*   JWT cookie</text>
+<text x="596" y="422" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/uploads/presigned-url</text>
+<text x="596" y="439" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/jobs     POST · GET</text>
+<text x="596" y="456" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/jobs/:id GET · DELETE</text>
+<text x="596" y="473" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/health   status page</text>
+<text x="596" y="490" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">/api/metrics  Prometheus</text>
+<text x="596" y="507" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2"></text>
+<text x="596" y="524" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">React 19 · Tailwind · TS</text>
+<rect x="840" y="200" width="160" height="100" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="840" y="200" width="4" height="100" rx="2" fill="#4f8cc9"/>
+<text x="856" y="226" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">PostgreSQL 16</text>
+<text x="856" y="245" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#4f8cc9">source of truth</text>
+<text x="856" y="265" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">User · Job tables</text>
+<text x="856" y="282" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">Prisma migrations</text>
+<rect x="840" y="430" width="160" height="100" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="840" y="430" width="4" height="100" rx="2" fill="#e2533f"/>
+<text x="856" y="456" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Redis 7</text>
+<text x="856" y="475" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e2533f">job queue (AOF)</text>
+<text x="856" y="495" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">wavepipe:jobs:</text>
+<text x="856" y="512" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">  transcribe</text>
+<rect x="1060" y="205" width="180" height="140" rx="10" fill="#111723" stroke="#263043"/>
+<rect x="1060" y="205" width="4" height="140" rx="2" fill="#7cb342"/>
+<text x="1076" y="231" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Amazon S3</text>
+<text x="1076" y="250" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7cb342">audio object store</text>
+<text x="1076" y="270" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">uploads/&lt;user&gt;/...</text>
+<text x="1076" y="287" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">presigned PUT / GET</text>
+<text x="1076" y="304" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9aa3b2">private bucket</text>
+<rect x="350" y="612" width="650" height="155" rx="10" fill="#111723" stroke="#3b2f5c"/>
+<rect x="350" y="612" width="4" height="155" rx="2" fill="#a78bfa"/>
+<text x="366" y="638" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f3f4f6">Worker <tspan font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#a78bfa" font-weight="400">  Python 3.11 · stateless · horizontally scalable</tspan></text>
+<rect x="368" y="660" width="138" height="56" rx="8" fill="#171b2e" stroke="#4c3d7a"/>
+<text x="437" y="683" text-anchor="middle" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e5ff">ffmpeg</text>
+<text x="437" y="702" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#a39bc4">16kHz mono PCM</text>
+<path d="M508,688 H526" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arv)"/>
+<rect x="528" y="660" width="138" height="56" rx="8" fill="#171b2e" stroke="#4c3d7a"/>
+<text x="597" y="683" text-anchor="middle" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e5ff">whisper.cpp</text>
+<text x="597" y="702" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#a39bc4">ggml base.en (C++)</text>
+<path d="M668,688 H686" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arv)"/>
+<rect x="688" y="660" width="138" height="56" rx="8" fill="#171b2e" stroke="#4c3d7a"/>
+<text x="757" y="683" text-anchor="middle" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e5ff">Summarize</text>
+<text x="757" y="702" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#a39bc4">distilBART / extractive</text>
+<path d="M828,688 H846" fill="none" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#arv)"/>
+<rect x="848" y="660" width="138" height="56" rx="8" fill="#171b2e" stroke="#4c3d7a"/>
+<text x="917" y="683" text-anchor="middle" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e5ff">Keywords</text>
+<text x="917" y="702" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#a39bc4">KeyBERT / TF fallback</text>
+<text x="368" y="752" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7d7699">QUEUED → PROCESSING (transcribing · summarizing · extracting_keywords) → COMPLETED | FAILED</text>
+<text x="40" y="560" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#d1d5db">Request flow</text>
+<circle cx="52" cy="582" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="586" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">1</text>
+<text x="72" y="586" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">Sign in, request presigned URL</text>
+<circle cx="52" cy="609" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="613" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">2</text>
+<text x="72" y="613" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">Browser PUTs audio to S3</text>
+<circle cx="52" cy="636" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="640" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">3</text>
+<text x="72" y="640" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">API inserts Job row (QUEUED)</text>
+<circle cx="52" cy="663" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="667" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">4</text>
+<text x="72" y="667" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">API pushes payload to Redis</text>
+<circle cx="52" cy="690" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="694" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">5</text>
+<text x="72" y="694" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">Worker pops job (blocking)</text>
+<circle cx="52" cy="717" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="721" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">6</text>
+<text x="72" y="721" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">Worker pulls audio from S3</text>
+<circle cx="52" cy="744" r="10" fill="#0b0f17" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="52" y="748" text-anchor="middle" font-family="JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#9aa3b2">7</text>
+<text x="72" y="748" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#9aa3b2">Stage-by-stage status + results</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NDNiMzFjYy1lNjk1LTQwNjAtYjViNi01YWI1NThlYTNjMWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNYFPAtfJy2WS7yX0puOqAoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkMGYwNmU1OS0yMWE0LTQ0MWYtYTlhMi0wOGEwNTBkNjczZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNojfi3Lgw6lt2QmcKZlA9BPwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEDUBj0DIcIaeYOe1Ri2s6civQaCWbJj/xMi/cvc812akZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaG8VMiwGGLjRGzbREfnQNd8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILjZ89WiQxcNpC8R5oS5DdrtbH96h9z/aoi1rrYi24WTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUusZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc0M2IzMWNjLWU2OTUtNDA2MC1iNWI2LTVhYjU1OGVhM2MxZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE4MGQ3ZjcwLTcxYjYtNGIyYy05ZGI4LTM3MmU5MWFlNzZmNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAQNQGPQMhwhp5g57VGLazpyK9BoJZsmP/EyL9y9zzXZqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggzgR7eub54jwRLT00oCSFeWI1ppGwredZYEEOlaI2EhCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggz4Cj/xgknAwwzAO2Oz6hGeD67p47jhU3mOB757cCvJx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNa2yXH60PAbOcCAueYuJ+XyT4H2VypgwRGPm7saOYmB+s/s+Wb1KN9cirrXMpsbdNeh6uKy0+bpH/8IKohHlG0=</c2pa:manifest></metadata></svg>
