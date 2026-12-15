@@ -3,6 +3,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { createPresignedUploadUrl } from "@/lib/s3";
 import crypto from "crypto";
 
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
+
 export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
@@ -16,6 +18,14 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const fileName = body.fileName || "recording.wav";
     const fileType = body.fileType || "audio/wav";
+    const fileSize = typeof body.fileSize === "number" ? body.fileSize : null;
+
+    if (fileSize !== null && fileSize > MAX_UPLOAD_BYTES) {
+      return NextResponse.json(
+        { success: false, error: "File exceeds the 50 MB maximum upload size." },
+        { status: 413 }
+      );
+    }
 
     // If STORAGE_DRIVER is explicitly 'local', skip S3 completely
     const storageDriver = process.env.STORAGE_DRIVER || "s3";

@@ -12,6 +12,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 WHISPER_DIR = os.path.abspath(os.path.join(BASE_DIR, "../whisper.cpp"))
 WHISPER_EXECUTABLE = os.getenv("WHISPER_EXECUTABLE", os.path.join(WHISPER_DIR, "build/bin/whisper-cli"))
 DEFAULT_MODEL_PATH = os.getenv("WHISPER_MODEL_PATH", os.path.join(WHISPER_DIR, "models/ggml-base.en.bin"))
+MAX_AUDIO_DURATION_SECONDS = int(os.getenv("MAX_AUDIO_DURATION_SECONDS", "900"))  # 15 minutes default
 
 def format_timestamp(ts_str: str) -> str:
     """
@@ -90,11 +91,22 @@ def transcribe_audio(
         json_out_base = os.path.join(tmpdir, "whisper_out")
         json_out_file = f"{json_out_base}.json"
 
+        # 0. Fast duration pre-check before FFmpeg conversion (when container metadata exists)
+        pre_duration = get_audio_duration(audio_path)
+        if pre_duration > MAX_AUDIO_DURATION_SECONDS:
+            raise ValueError(
+                f"Audio duration ({int(pre_duration)}s) exceeds the maximum allowed limit of {MAX_AUDIO_DURATION_SECONDS}s."
+            )
+
         # 1. Convert to 16kHz mono WAV
         convert_to_wav16k(audio_path, wav_path)
 
-        # 2. Get audio duration
+        # 2. Get exact audio duration from decoded WAV & enforce limit (catches WebM streams without duration headers)
         duration = get_audio_duration(wav_path)
+        if duration > MAX_AUDIO_DURATION_SECONDS:
+            raise ValueError(
+                f"Audio duration ({int(duration)}s) exceeds the maximum allowed limit of {MAX_AUDIO_DURATION_SECONDS}s."
+            )
 
         # 3. Run Whisper CLI with JSON export
         cmd = [

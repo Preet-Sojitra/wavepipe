@@ -8,6 +8,8 @@ import crypto from "crypto";
 import { redis, QUEUE_NAME } from "@/lib/redis";
 import { createPresignedDownloadUrl } from "@/lib/s3";
 
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
+
 export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
@@ -45,6 +47,12 @@ export async function POST(req: NextRequest) {
       }
 
       if (file && typeof file === "object" && "arrayBuffer" in file) {
+        if (file.size > MAX_UPLOAD_BYTES) {
+          return NextResponse.json(
+            { success: false, error: "File exceeds the 50 MB maximum upload size." },
+            { status: 413 }
+          );
+        }
         fileName = file.name || customFileName || "recording.wav";
         fileSize = file.size;
 
@@ -82,6 +90,12 @@ export async function POST(req: NextRequest) {
       }
     } else {
       const body = await req.json();
+      if (typeof body.fileSize === "number" && body.fileSize > MAX_UPLOAD_BYTES) {
+        return NextResponse.json(
+          { success: false, error: "File exceeds the 50 MB maximum upload size." },
+          { status: 413 }
+        );
+      }
       if (body.fileName) fileName = body.fileName;
       if (body.fileSize) fileSize = body.fileSize;
       if (body.audioUrl) audioUrl = body.audioUrl;
